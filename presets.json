@@ -225,6 +225,22 @@
       "cyclic": true,
       "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> standing casually and glancing calmly from side to side.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with feet planted on one baseline; the camera never moves. <Subject 1> breathes gently in a casual stance, looks curiously slightly left, then calmly right, and returns eyes and head straight ahead. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
     },
+    "Idle - Stretch & Relax": {
+      "category": "4-Dir Idle",
+      "tag_words": "idle_stretch",
+      "tag_compass": "idle_stretch",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> stretching both arms overhead and settling back into a relaxed idle pose.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with feet planted on a fixed floor baseline; the camera never moves. <Subject 1> slowly lifts both arms overhead for a gentle full-body stretch, lengthens the torso, then lowers the arms smoothly and returns to the same relaxed upright stance with subtle breathing. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Idle - Scratch Head": {
+      "category": "4-Dir Idle",
+      "tag_words": "idle_scratch_head",
+      "tag_compass": "idle_scratch_head",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> casually scratching the head with a brief puzzled expression before relaxing.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with feet planted on one fixed floor baseline; the camera does not move. <Subject 1> raises one hand to scratch the side of the head briefly, tilts the head with a mild puzzled look, then lowers the hand and returns to the original calm idle pose with natural breathing. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
 
     "Combat - Attack / Slash Forward (S)": {
       "category": "4-Dir Combat",
@@ -281,6 +297,22 @@
       "duration_sec": 1.5,
       "cyclic": true,
       "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> recoiling from an impact and steadying back to stance.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera stays still. Facing three-quarter right, <Subject 1> flinches sharply backward at the shoulders with a quick protective arm tuck and stumble step, then regains balance back into the initial upright stance. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Combat - Block / Parry": {
+      "category": "4-Dir Combat",
+      "tag_words": "block",
+      "tag_compass": "block",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, carried gear, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> raising a quick defensive block or parry and returning to guard.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, gear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera stays completely still. Facing three-quarter right in a balanced combat stance, <Subject 1> snaps both arms up into a firm defensive block, briefly braces against the imagined impact, then lowers the arms smoothly back into the original guard pose with feet planted. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Combat - Front Kick": {
+      "category": "4-Dir Combat",
+      "tag_words": "kick_forward",
+      "tag_compass": "kick_s",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, carried gear, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> performing a controlled forward kick and recovering to a balanced guard stance.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, gear, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with the entire body visible; the camera never moves. Facing forward in a balanced guard stance, <Subject 1> shifts weight to the supporting leg, lifts and extends one foot into a crisp controlled front kick, retracts it smoothly, and plants it back on the same floor baseline before returning to guard. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
     },
 
     "Interact - Sit Idle Forward (S)": {
@@ -346,6 +378,38 @@
       "duration_sec": 2.0,
       "cyclic": true,
       "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> looking down at a smartphone in their hands with subtle reactions.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with feet planted; the camera never moves. Facing slightly three-quarter right, <Subject 1> holds a slim modern smartphone at chest height, taps the screen gently with a thumb, smiles faintly while reading, and relaxes back into idle posture. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Nod / Agree": {
+      "category": "Interactions",
+      "tag_words": "nod_agree",
+      "tag_compass": "nod_agree",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, and outfit.\n\nsummary:\n[reference generation] A static studio animation showing <Subject 1> giving a small friendly nod of agreement and returning to a neutral expression.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked medium shot frames <Subject 1> centered from the waist up; the camera never moves. <Subject 1> maintains a relaxed posture, gives one clear gentle nod with a warm acknowledging expression, then lifts the head back to the exact neutral starting position. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Shrug": {
+      "category": "Interactions",
+      "tag_words": "shrug",
+      "tag_compass": "shrug",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, and outfit.\n\nsummary:\n[reference generation] A static studio animation showing <Subject 1> making a lighthearted shrug and settling back into a relaxed neutral pose.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked medium shot frames <Subject 1> centered from the waist up; the camera remains still. <Subject 1> lifts both shoulders and opens the hands slightly in a brief playful shrug, raises the eyebrows with a mild uncertain smile, then lowers the shoulders and hands smoothly to the same relaxed starting pose. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Clap": {
+      "category": "Interactions",
+      "tag_words": "clap",
+      "tag_compass": "clap",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, and outfit.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> giving a short round of gentle applause and relaxing again.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with feet planted on a fixed floor line; the camera never moves. <Subject 1> smiles warmly and brings both hands together for two gentle claps at chest height, then lowers the hands smoothly and returns to the same relaxed upright stance. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Bow / Thank": {
+      "category": "Interactions",
+      "tag_words": "bow",
+      "tag_compass": "bow",
+      "duration_sec": 2.0,
+      "cyclic": false,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> giving a polite respectful bow and returning upright.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with ample headroom and feet visible; the camera never moves. Starting upright with hands relaxed, <Subject 1> brings the hands neatly together or to the sides, bends forward in one smooth respectful bow, pauses briefly, and rises back to a balanced upright pose. No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
     },
 
     "Portrait - Shy Blush & Hair Tuck": {

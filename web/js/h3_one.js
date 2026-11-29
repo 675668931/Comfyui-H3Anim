@@ -367,7 +367,17 @@ app.registerExtension({
 
         // ================= TAB 1: GENERATE =================
         const pGen = panels.gen;
-        const presetRow = el("div", "h3a-row");
+        const presetRow = el("div", "h3a-grid2");
+        let animationGroups = new Map();
+        const selCategory = mkSelect([], "", (category) => {
+            const presets = animationGroups.get(category) || [];
+            selPreset._fill(presets.map((key) => [key, key]), presets[0]);
+            if (presets.length) {
+                cfg.prompt_preset = presets[0];
+                applyActionTagFromPreset(cfg.prompt_preset);
+                compilePromptFromUI();
+            }
+        });
         const selPreset = mkSelect([], cfg.prompt_preset, (v) => {
             cfg.prompt_preset = v;
             applyActionTagFromPreset(v);
@@ -375,7 +385,9 @@ app.registerExtension({
         });
         selPreset.style.flex = "1";
         const btnReloadJSON = el("button", "h3a-btn", "🔄 Reload JSON"); btnReloadJSON.type = "button";
-        presetRow.append(selPreset, btnReloadJSON);
+        const presetControls = el("div", "h3a-row");
+        presetControls.append(selPreset, btnReloadJSON);
+        presetRow.append(mkField("Category", selCategory), mkField("Animation Preset", presetControls));
 
         const injectGrid = el("div", "h3a-grid2");
         const selStyle = mkSelect([], cfg.style_preset, (v) => { cfg.style_preset = v; compilePromptFromUI(); });
@@ -449,7 +461,7 @@ app.registerExtension({
         detSampBody.append(sampGrid1, sampGrid2);
         detSamp.appendChild(detSampBody);
 
-        pGen.append(mkField("Animation Preset (presets.json)", presetRow), injectGrid, mkField("Compiled Prompt", txtPrompt), loopRow, quickGrid, seedRow, detModels, detSamp);
+        pGen.append(presetRow, injectGrid, mkField("Compiled Prompt", txtPrompt), loopRow, quickGrid, seedRow, detModels, detSamp);
 
         // ================= TAB 2: MATTE =================
         const pMatte = panels.matte;
@@ -652,7 +664,13 @@ app.registerExtension({
             inpAsset.value = cfg.asset_name;
             inpAction.value = cfg.action_tag;
             selNameStyle.value = cfg.name_style;
-            selPreset.value = cfg.prompt_preset;
+            const selectedCategory = [...animationGroups].find(([, presets]) => presets.includes(cfg.prompt_preset))?.[0];
+            if (selectedCategory) {
+                selCategory.value = selectedCategory;
+                selPreset._fill(animationGroups.get(selectedCategory).map((key) => [key, key]), cfg.prompt_preset);
+            } else {
+                selPreset.value = cfg.prompt_preset;
+            }
             selStyle.value = cfg.style_preset;
             selBackdrop.value = cfg.backdrop_preset;
             txtPrompt.value = cfg.prompt;
@@ -751,11 +769,15 @@ app.registerExtension({
             if (!styleKeys.includes(cfg.style_preset) && styleKeys.length) cfg.style_preset = styleKeys[0];
             if (!bdKeys.includes(cfg.backdrop_preset) && bdKeys.length) cfg.backdrop_preset = bdKeys[0];
 
-            const animLabeled = animKeys.map((k) => {
-                const cat = opts.animations[k]?.category;
-                return [k, cat ? `[${cat}] ${k}` : k];
+            animationGroups = new Map();
+            animKeys.forEach((key) => {
+                const category = opts.animations[key]?.category || "Other";
+                if (!animationGroups.has(category)) animationGroups.set(category, []);
+                animationGroups.get(category).push(key);
             });
-            selPreset._fill(animLabeled, cfg.prompt_preset);
+            const selectedCategory = opts.animations[cfg.prompt_preset]?.category || "Other";
+            selCategory._fill([...animationGroups.keys()], selectedCategory);
+            selPreset._fill((animationGroups.get(selectedCategory) || []).map((key) => [key, key]), cfg.prompt_preset);
             selStyle._fill(styleKeys, cfg.style_preset);
             selBackdrop._fill(bdKeys, cfg.backdrop_preset);
 

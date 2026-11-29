@@ -783,7 +783,8 @@ class H3AnimOneNode:
             _tensor_sig(effective_last),
         )
 
-        if gen_key in _RAW_VIDEO_CACHE:
+        is_new_generation = gen_key not in _RAW_VIDEO_CACHE
+        if not is_new_generation:
             print("[H3Anim] Reusing cached H3 video frames.")
             raw_images = _RAW_VIDEO_CACHE[gen_key]
         else:
@@ -871,8 +872,8 @@ class H3AnimOneNode:
             nid, raw_images, cfg, external_mask=external_mask
         )
 
-        # Save to disk history if this was a fresh generation
-        if gen_key not in _RAW_VIDEO_CACHE or len(_read_history_index()) == 0:
+        # Save to disk history only when H3 produced new frames.
+        if is_new_generation:
             _save_to_history(
                 raw_images=raw_images,
                 matted_rgba=matted_rgba,
