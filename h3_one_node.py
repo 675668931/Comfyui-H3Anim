@@ -31,12 +31,8 @@ _LOOP_RULE_TEXT = (
 )
 
 
-def _get_cached_unet(unet_name: str):
-    cached = _MODEL_CACHE.get("unet")
-    if cached and cached[0] == unet_name:
-        return cached[1].clone()
+def _load_unet(unet_name: str):
     (base_model,) = _call_core("UNETLoader", unet_name=unet_name, weight_dtype="default")
-    _MODEL_CACHE["unet"] = (unet_name, base_model)
     return base_model.clone()
 
 
@@ -788,7 +784,7 @@ class H3AnimOneNode:
             print("[H3Anim] Reusing cached H3 video frames.")
             raw_images = _RAW_VIDEO_CACHE[gen_key]
         else:
-            model = _get_cached_unet(unet_name)
+            model = _load_unet(unet_name)
             clip = _get_cached_clip(clip_name)
             vae = _get_cached_vae(video_vae_name)
 
