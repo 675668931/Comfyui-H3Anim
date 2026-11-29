@@ -1,0 +1,363 @@
+{
+  "asset": "mina",
+  "updated_at": "2026-11-29T02:38:32",
+  "animations": {
+    "walk_forward": {
+      "sheet": "mina_walk_forward_sheet.png",
+      "atlas": "mina_walk_forward_atlas.json",
+      "fps": 12,
+      "frame_count": 15,
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 188,
+      "cell_height": 512,
+      "sheet_width": 752,
+      "sheet_height": 2048,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "walk_forward_left": {
+      "sheet": "mina_walk_forward_left_sheet.png",
+      "atlas": "mina_walk_forward_left_atlas.json",
+      "fps": 12,
+      "frame_count": 14,
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 254,
+      "cell_height": 524,
+      "sheet_width": 1016,
+      "sheet_height": 2096,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "walk_forward_right": {
+      "sheet": "mina_walk_forward_right_sheet.png",
+      "atlas": "mina_walk_forward_right_atlas.json",
+      "fps": 12,
+      "frame_count": 14,
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 254,
+      "cell_height": 524,
+      "sheet_width": 1016,
+      "sheet_height": 2096,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "walk_right": {
+      "sheet": "mina_walk_right_sheet.png",
+      "atlas": "mina_walk_right_atlas.json",
+      "fps": 12,
+      "frame_count": 14,
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 284,
+      "cell_height": 514,
+      "sheet_width": 1136,
+      "sheet_height": 2056,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "walk_back_right": {
+      "sheet": "mina_walk_back_right_sheet.png",
+      "atlas": "mina_walk_back_right_atlas.json",
+      "fps": 12,
+      "frame_count": 15,
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 238,
+      "cell_height": 514,
+      "sheet_width": 952,
+      "sheet_height": 2056,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "walk_backward": {
+      "sheet": "mina_walk_backward_sheet.png",
+      "atlas": "mina_walk_backward_atlas.json",
+      "fps": 12,
+      "frame_count": 14,
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 184,
+      "cell_height": 506,
+      "sheet_width": 736,
+      "sheet_height": 2024,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "walk_back_left": {
+      "sheet": "mina_walk_back_left_sheet.png",
+      "atlas": "mina_walk_back_left_atlas.json",
+      "fps": 12,
+      "frame_count": 14,
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 254,
+      "cell_height": 508,
+      "sheet_width": 1016,
+      "sheet_height": 2032,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "walk_left": {
+      "sheet": "mina_walk_left_sheet.png",
+      "atlas": "mina_walk_left_atlas.json",
+      "fps": 12,
+      "frame_count": 14,
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 284,
+      "cell_height": 508,
+      "sheet_width": 1136,
+      "sheet_height": 2032,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "idle_backward": {
+      "sheet": "mina_idle_backward_sheet.png",
+      "atlas": "mina_idle_backward_atlas.json",
+      "fps": 12,
+      "frame_count": 19,
+      "columns": 5,
+      "rows": 4,
+      "cell_width": 182,
+      "cell_height": 504,
+      "sheet_width": 910,
+      "sheet_height": 2016,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "idle_left": {
+      "sheet": "mina_idle_left_sheet.png",
+      "atlas": "mina_idle_left_atlas.json",
+      "fps": 12,
+      "frame_count": 19,
+      "columns": 5,
+      "rows": 4,
+      "cell_width": 140,
+      "cell_height": 516,
+      "sheet_width": 700,
+      "sheet_height": 2064,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "idle_look": {
+      "sheet": "mina_idle_look_sheet.png",
+      "atlas": "mina_idle_look_atlas.json",
+      "fps": 12,
+      "frame_count": 19,
+      "columns": 5,
+      "rows": 4,
+      "cell_width": 188,
+      "cell_height": 520,
+      "sheet_width": 940,
+      "sheet_height": 2080,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "wave": {
+      "sheet": "mina_wave_sheet.png",
+      "atlas": "mina_wave_atlas.json",
+      "fps": 12,
+      "frame_count": 13,
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 244,
+      "cell_height": 506,
+      "sheet_width": 976,
+      "sheet_height": 2024,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "talk_forward": {
+      "sheet": "mina_talk_forward_sheet.png",
+      "atlas": "mina_talk_forward_atlas.json",
+      "fps": 12,
+      "frame_count": 19,
+      "columns": 5,
+      "rows": 4,
+      "cell_width": 260,
+      "cell_height": 516,
+      "sheet_width": 1300,
+      "sheet_height": 2064,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "sit_idle_right": {
+      "sheet": "mina_sit_idle_right_sheet.png",
+      "atlas": "mina_sit_idle_right_atlas.json",
+      "fps": 12,
+      "frame_count": 19,
+      "columns": 5,
+      "rows": 4,
+      "cell_width": 352,
+      "cell_height": 512,
+      "sheet_width": 1760,
+      "sheet_height": 2048,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "sit_idle_forward": {
+      "sheet": "mina_sit_idle_forward_sheet.png",
+      "atlas": "mina_sit_idle_forward_atlas.json",
+      "fps": 12,
+      "frame_count": 19,
+      "columns": 5,
+      "rows": 4,
+      "cell_width": 210,
+      "cell_height": 516,
+      "sheet_width": 1050,
+      "sheet_height": 2064,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "check_phone": {
+      "sheet": "mina_check_phone_sheet.png",
+      "atlas": "mina_check_phone_atlas.json",
+      "fps": 12,
+      "frame_count": 9,
+      "columns": 3,
+      "rows": 3,
+      "cell_width": 162,
+      "cell_height": 510,
+      "sheet_width": 486,
+      "sheet_height": 1530,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "prt_blush": {
+      "sheet": "mina_prt_blush_sheet.png",
+      "atlas": "mina_prt_blush_atlas.json",
+      "fps": 12,
+      "frame_count": 19,
+      "columns": 5,
+      "rows": 4,
+      "cell_width": 510,
+      "cell_height": 530,
+      "sheet_width": 2550,
+      "sheet_height": 2120,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "prt_laugh": {
+      "sheet": "mina_prt_laugh_sheet.png",
+      "atlas": "mina_prt_laugh_atlas.json",
+      "fps": 12,
+      "frame_count": 19,
+      "columns": 5,
+      "rows": 4,
+      "cell_width": 460,
+      "cell_height": 530,
+      "sheet_width": 2300,
+      "sheet_height": 2120,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "prt_surprised": {
+      "sheet": "mina_prt_surprised_sheet.png",
+      "atlas": "mina_prt_surprised_atlas.json",
+      "fps": 12,
+      "frame_count": 13,
+      "columns": 4,
+      "rows": 4,
+      "cell_width": 454,
+      "cell_height": 526,
+      "sheet_width": 1816,
+      "sheet_height": 2104,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "prt_sad": {
+      "sheet": "mina_prt_sad_sheet.png",
+      "atlas": "mina_prt_sad_atlas.json",
+      "fps": 12,
+      "frame_count": 19,
+      "columns": 5,
+      "rows": 4,
+      "cell_width": 472,
+      "cell_height": 530,
+      "sheet_width": 2360,
+      "sheet_height": 2120,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    },
+    "prt_flirty": {
+      "sheet": "mina_prt_flirty_sheet.png",
+      "atlas": "mina_prt_flirty_atlas.json",
+      "fps": 12,
+      "frame_count": 19,
+      "columns": 5,
+      "rows": 4,
+      "cell_width": 470,
+      "cell_height": 524,
+      "sheet_width": 2350,
+      "sheet_height": 2096,
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "loop": true
+    }
+  }
+}

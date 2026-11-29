@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11111a">
+  <title>Afterglow — a tiny night walk</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f3efff;
+      --muted: #9c98ad;
+      --purple: #a78bfa;
+      --pink: #f0a3d2;
+      --panel: rgba(25, 24, 37, .88);
+      --line: rgba(220, 207, 255, .12);
+      --mint: #a8f0d2;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(107, 77, 157, .2), transparent 36rem),
+        radial-gradient(ellipse at 90% 14%, rgba(56, 111, 121, .12), transparent 34rem),
+        #101017;
+    }
+
+    button { font: inherit; }
+
+    .app-shell {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 22px 30px 34px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgba(206, 184, 255, .24);
+      border-radius: 13px;
+      color: #e5ceff;
+      background: linear-gradient(145deg, rgba(164, 120, 255, .24), rgba(54, 44, 80, .35));
+      box-shadow: 0 0 28px rgba(153, 113, 255, .16);
+      font-size: 19px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 760;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      margin: 3px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: .06em;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .live-pill, .sound-button, .icon-button, .action-button, .secondary-button {
+      border: 1px solid var(--line);
+      color: var(--ink);
+      background: rgba(255, 255, 255, .045);
+    }
+
+    .live-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #d7d2e5;
+      font-size: 11px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 12px rgba(168, 240, 210, .9);
+    }
+
+    .sound-button, .icon-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 37px;
+      height: 37px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .sound-button:hover, .icon-button:hover, .action-button:hover, .secondary-button:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, .09);
+    }
+
+    .sound-button[aria-pressed="true"] { color: #d8c6ff; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 294px;
+      align-items: start;
+      gap: 16px;
+    }
+
+    .game-card, .side-card, .animation-section {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--panel);
+      box-shadow: 0 16px 55px rgba(0, 0, 0, .24);
+      backdrop-filter: blur(18px);
+    }
+
+    .game-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 17px 20px 14px;
+    }
+
+    .eyebrow {
+      color: #c3a9ff;
+      font-size: 9px;
+      font-weight: 750;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .game-heading h1 {
+      margin: 5px 0 0;
+      font-size: 18px;
+      font-weight: 680;
+      letter-spacing: -.025em;
+    }
+
+    .location-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #b6b0c5;
+      font-size: 11px;
+    }
+
+    .viewport {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      background: #171626;
+      isolation: isolate;
+    }
+
+    #game {
+      display: block;
+      width: 100%;
+      height: min(62vh, 590px);
+      min-height: 430px;
+      touch-action: none;
+    }
+
+    .game-hud {
+      position: absolute;
+      z-index: 2;
+      top: 16px;
+      left: 17px;
+      display: flex;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 37px;
+      padding: 7px 11px;
+      border: 1px solid rgba(234, 224, 255, .12);
+      border-radius: 12px;
+      background: rgba(17, 16, 29, .72);
+      box-shadow: 0 7px 22px rgba(0, 0, 0, .16);
+      color: #efebf8;
+      font-size: 11px;
+      backdrop-filter: blur(9px);
+    }
+
+    .hud-chip strong { color: #fff; font-size: 12px; }
+    .hud-icon { color: #f4d28a; font-size: 14px; }
+
+    .canvas-status {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      z-index: 2;
+      color: rgba(236, 229, 248, .68);
+      font-size: 10px;
+      text-shadow: 0 1px 5px #090910;
+      pointer-events: none;
+    }
+
+    .canvas-status.error { color: #ffb1b1; }
+
+    .toast {
+      position: absolute;
+      z-index: 3;
+      top: 18px;
+      left: 50%;
+      max-width: min(420px, 76%);
+      padding: 10px 15px;
+      border: 1px solid rgba(240, 214, 255, .2);
+      border-radius: 13px;
+      opacity: 0;
+      transform: translate(-50%, -8px);
+      color: #f5edff;
+      background: rgba(38, 31, 57, .92);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, .28);
+      font-size: 12px;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+    }
+
+    .toast.visible { opacity: 1; transform: translate(-50%, 0); }
+
+    .game-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px 14px;
+      border-top: 1px solid rgba(220, 207, 255, .08);
+    }
+
+    .key-guide {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      color: #aaa5b7;
+      font-size: 10px;
+    }
+
+    .key-guide span { display: flex; align-items: center; gap: 5px; }
+
+    kbd {
+      min-width: 19px;
+      padding: 3px 5px;
+      border: 1px solid rgba(234, 224, 255, .16);
+      border-radius: 5px;
+      color: #e5dff2;
+      background: rgba(255, 255, 255, .055);
+      font: 10px ui-monospace, SFMono-Regular, Menlo, monospace;
+      text-align: center;
+    }
+
+    .action-row { display: flex; gap: 7px; }
+
+    .action-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      color: #ded8eb;
+      cursor: pointer;
+      font-size: 10px;
+      transition: transform .2s, background .2s;
+    }
+
+    .action-button .button-icon { font-size: 13px; }
+
+    .mobile-controls {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px 16px;
+    }
+
+    .dpad {
+      display: grid;
+      grid-template: repeat(2, 34px) / repeat(3, 34px);
+      gap: 3px;
+    }
+
+    .dpad button {
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #dcd5e9;
+      background: rgba(255, 255, 255, .055);
+      touch-action: none;
+    }
+
+    .dpad [data-dir="up"] { grid-column: 2; grid-row: 1; }
+    .dpad [data-dir="left"] { grid-column: 1; grid-row: 2; }
+    .dpad [data-dir="down"] { grid-column: 2; grid-row: 2; }
+    .dpad [data-dir="right"] { grid-column: 3; grid-row: 2; }
+
+    .side-column { display: grid; gap: 13px; }
+
+    .side-card { padding: 16px; }
+
+    .character-card {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      align-items: center;
+      gap: 13px;
+      min-height: 132px;
+      padding: 12px;
+      background:
+        radial-gradient(ellipse at 16% 50%, rgba(153, 115, 214, .18), transparent 64%),
+        rgba(25, 24, 37, .9);
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 90px;
+      height: 104px;
+      overflow: hidden;
+      border: 1px solid rgba(220, 197, 255, .18);
+      border-radius: 15px;
+      background: linear-gradient(145deg, #363048, #1d1b29);
+    }
+
+    #portrait { display: block; width: 100%; height: 100%; }
+
+    .portrait-live {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 7px;
+      height: 7px;
+      border: 1px solid #252234;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 10px rgba(168, 240, 210, .8);
+    }
+
+    .character-name { margin: 0 0 3px; font-size: 15px; font-weight: 700; }
+    .character-status { margin: 0; color: var(--mint); font-size: 10px; }
+    .character-note { margin: 9px 0 0; color: #a39eb0; font-size: 10px; line-height: 1.5; }
+
+    .side-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 0 13px;
+      color: #e5e0ed;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .quest-count {
+      color: #d7c3ff;
+      font-size: 10px;
+      letter-spacing: 0;
+    }
+
+    .quest-copy {
+      margin: 0 0 12px;
+      color: #aaa5b5;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .progress-track {
+      height: 5px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .progress-fill {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #a58af8, #f3a5cf);
+      box-shadow: 0 0 12px rgba(184, 139, 255, .6);
+      transition: width .35s;
+    }
+
+    .inventory {
+      display: flex;
+      gap: 8px;
+      margin-top: 13px;
+    }
+
+    .shard-slot {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid rgba(220, 207, 255, .1);
+      border-radius: 10px;
+      color: rgba(237, 217, 153, .22);
+      background: rgba(255, 255, 255, .025);
+      font-size: 14px;
+      transition: color .25s, background .25s, border-color .25s, transform .25s;
+    }
+
+    .shard-slot.found {
+      border-color: rgba(244, 215, 147, .4);
+      color: #f4d793;
+      background: rgba(244, 215, 147, .1);
+      transform: translateY(-2px);
+      text-shadow: 0 0 12px rgba(247, 215, 143, .75);
+    }
+
+    .mood-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .mood-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 8px;
+      border: 1px solid rgba(220, 207, 255, .1);
+      border-radius: 9px;
+      color: #bbb5c7;
+      background: rgba(255, 255, 255, .035);
+      cursor: pointer;
+      font-size: 10px;
+      transition: .2s;
+    }
+
+    .mood-button:hover, .mood-button.active {
+      border-color: rgba(195, 164, 255, .34);
+      color: #e8dcff;
+      background: rgba(154, 119, 223, .12);
+    }
+
+    .mood-button .mood-emoji { font-size: 12px; }
+
+    .animation-section { margin-top: 15px; }
+
+    .animation-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid rgba(220, 207, 255, .08);
+    }
+
+    .animation-heading h2 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 690;
+      letter-spacing: .04em;
+    }
+
+    .animation-heading p {
+      margin: 4px 0 0;
+      color: #9691a4;
+      font-size: 10px;
+    }
+
+    .animation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 7px;
+      padding: 12px 14px 14px;
+    }
+
+    .animation-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      padding: 8px 9px;
+      border: 1px solid rgba(220, 207, 255, .09);
+      border-radius: 10px;
+      color: #c7c1d2;
+      background: rgba(255, 255, 255, .025);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color .2s, background .2s, color .2s;
+    }
+
+    .animation-button:hover, .animation-button.active {
+      border-color: rgba(177, 144, 255, .42);
+      color: #f2eaff;
+      background: rgba(153, 118, 226, .12);
+    }
+
+    .animation-button:disabled { opacity: .48; cursor: wait; }
+    .animation-label { overflow: hidden; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+    .animation-type { color: #898397; font-size: 8px; text-transform: uppercase; }
+    .animation-note { padding: 0 17px 13px; color: #807a8d; font-size: 9px; }
+
+    .secondary-button {
+      padding: 7px 10px;
+      border-radius: 9px;
+      color: #c7c0d3;
+      cursor: pointer;
+      font-size: 10px;
+      transition: .2s;
+    }
+
+    .animation-grid[hidden] { display: none; }
+
+    .overlay {
+      position: absolute;
+      z-index: 4;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: rgba(9, 8, 16, .56);
+      backdrop-filter: blur(5px);
+    }
+
+    .overlay[hidden] { display: none; }
+
+    .overlay-card {
+      width: min(360px, 100%);
+      padding: 24px;
+      border: 1px solid rgba(227, 208, 255, .2);
+      border-radius: 20px;
+      background: rgba(30, 27, 44, .96);
+      box-shadow: 0 20px 80px rgba(0, 0, 0, .42);
+      text-align: center;
+    }
+
+    .overlay-icon { color: #f3d996; font-size: 34px; }
+    .overlay-card h2 { margin: 9px 0 6px; font-size: 20px; }
+    .overlay-card p { margin: 0 0 17px; color: #b6afc3; font-size: 12px; line-height: 1.6; }
+    .overlay-card .action-button { justify-content: center; padding: 10px 14px; }
+
+    @media (max-width: 980px) {
+      .app-shell { padding-inline: 18px; }
+      .layout { grid-template-columns: minmax(0, 1fr) 260px; gap: 12px; }
+      .game-footer { align-items: flex-start; flex-direction: column; }
+      .action-row { width: 100%; }
+      .action-button { flex: 1; justify-content: center; }
+    }
+
+    @media (max-width: 720px) {
+      .app-shell { padding: 15px 12px 24px; }
+      .topbar { margin-bottom: 13px; }
+      .brand-mark { width: 36px; height: 36px; }
+      .live-pill { display: none; }
+      .layout { grid-template-columns: 1fr; }
+      .side-column { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .character-card { grid-column: 1 / -1; }
+      .character-card { grid-template-columns: 77px 1fr; min-height: 112px; }
+      .portrait-frame { width: 77px; height: 88px; }
+      .viewport { min-height: 360px; }
+      #game { height: min(61vh, 480px); min-height: 360px; }
+      .game-heading { padding: 14px 14px 12px; }
+      .game-heading h1 { font-size: 16px; }
+      .game-footer { padding-inline: 13px; }
+      .game-footer > .action-row { display: none; }
+      .mobile-controls { display: flex; }
+      .key-guide { display: none; }
+      .action-row { flex: 1; }
+      .action-button { padding: 9px 7px; }
+      .action-button .button-label { display: none; }
+      .side-card { padding: 13px; }
+    }
+
+    @media (max-width: 420px) {
+      .side-column { grid-template-columns: 1fr; }
+      .character-card { grid-column: auto; }
+      .location-chip { font-size: 9px; }
+      .animation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hud-chip { padding: 6px 8px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div>
+          <p class="brand-title">Afterglow</p>
+          <p class="brand-subtitle">a tiny night walk with Mina</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="live-pill"><span class="live-dot"></span> NIGHT MARKET · 11:47 PM</div>
+        <button id="soundToggle" class="sound-button" type="button" aria-label="Toggle ambient rain" aria-pressed="false" title="Toggle ambient rain">♫</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="layout">
+        <section class="game-card" aria-label="Night market game">
+          <div class="game-heading">
+            <div>
+              <div class="eyebrow">Chapter 01 · The last train</div>
+              <h1>Find the little lights</h1>
+            </div>
+            <div class="location-chip"><span aria-hidden="true">⌖</span> Moonlit side street</div>
+          </div>
+          <div class="viewport">
+            <canvas id="game" aria-label="Isometric night market game. Move Mina with the arrow keys or WASD and collect the glowing star fragments."></canvas>
+            <div class="game-hud">
+              <div class="hud-chip"><span class="hud-icon">✦</span><span>STAR FRAGMENTS</span><strong id="score">0 / 5</strong></div>
+              <div class="hud-chip"><span aria-hidden="true">◷</span><span id="clock">11:47 PM</span></div>
+            </div>
+            <div id="toast" class="toast" role="status" aria-live="polite"></div>
+            <div id="winOverlay" class="overlay" hidden>
+              <div class="overlay-card">
+                <div class="overlay-icon">✧</div>
+                <h2>One more wish, found.</h2>
+                <p>Mina gathered every little light. The city feels a bit less lonely now.</p>
+                <button id="restartButton" class="action-button" type="button"><span class="button-icon">↻</span> Take another walk</button>
+              </div>
+            </div>
+            <div id="canvasStatus" class="canvas-status">Loading Mina's animations…</div>
+          </div>
+          <div class="game-footer">
+            <div class="key-guide">
+              <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move</span>
+              <span><kbd>E</kbd> sit / interact</span>
+              <span><kbd>F</kbd> wave</span>
+              <span><kbd>C</kbd> check phone</span>
+            </div>
+            <div class="action-row">
+              <button class="action-button" type="button" data-action="wave"><span class="button-icon">☻</span><span class="button-label">Wave</span></button>
+              <button class="action-button" type="button" data-action="check_phone"><span class="button-icon">▣</span><span class="button-label">Phone</span></button>
+              <button class="action-button" type="button" data-action="talk_forward"><span class="button-icon">❞</span><span class="button-label">Talk</span></button>
+              <button id="resetButton" class="action-button" type="button"><span class="button-icon">↻</span><span class="button-label">Restart</span></button>
+            </div>
+          </div>
+          <div class="mobile-controls">
+            <div class="dpad" aria-label="Movement controls">
+              <button type="button" data-dir="up" aria-label="Move up">↑</button>
+              <button type="button" data-dir="left" aria-label="Move left">←</button>
+              <button type="button" data-dir="down" aria-label="Move down">↓</button>
+              <button type="button" data-dir="right" aria-label="Move right">→</button>
+            </div>
+            <div class="action-row">
+              <button class="action-button" type="button" data-action="wave" aria-label="Wave"><span class="button-icon">☻</span></button>
+              <button class="action-button" type="button" data-action="check_phone" aria-label="Check phone"><span class="button-icon">▣</span></button>
+              <button class="action-button" type="button" data-action="sit_idle_forward" aria-label="Sit"><span class="button-icon">⌑</span></button>
+            </div>
+          </div>
+        </section>
+
+        <aside class="side-column" aria-label="Game information">
+          <section class="side-card character-card">
+            <div class="portrait-frame">
+              <canvas id="portrait" aria-label="Mina's animated portrait"></canvas>
+              <span class="portrait-live"></span>
+            </div>
+            <div>
+              <p class="character-name">Mina</p>
+              <p class="character-status">● out for a walk</p>
+              <p class="character-note">Headphones on, nowhere in a hurry. Pick a mood to see her portrait.</p>
+            </div>
+          </section>
+
+          <section class="side-card">
+            <h2 class="side-heading">Tonight's little quest <span class="quest-count" id="questCount">0 / 5</span></h2>
+            <p class="quest-copy">Five star fragments slipped into the market after the rain. Bring them back before the last train.</p>
+            <div class="progress-track" aria-label="Quest progress"><div id="progressFill" class="progress-fill"></div></div>
+            <div id="inventory" class="inventory" aria-label="Collected star fragments">
+              <span class="shard-slot">✦</span><span class="shard-slot">✦</span><span class="shard-slot">✦</span><span class="shard-slot">✦</span><span class="shard-slot">✦</span>
+            </div>
+          </section>
+
+          <section class="side-card">
+            <h2 class="side-heading">Mina's mood</h2>
+            <div class="mood-list">
+              <button class="mood-button" type="button" data-mood="prt_laugh"><span class="mood-emoji">☺</span> Laugh</button>
+              <button class="mood-button" type="button" data-mood="prt_blush"><span class="mood-emoji">♡</span> Blush</button>
+              <button class="mood-button" type="button" data-mood="prt_flirty"><span class="mood-emoji">✧</span> Flirty</button>
+              <button class="mood-button" type="button" data-mood="prt_surprised"><span class="mood-emoji">!</span> Surprised</button>
+              <button class="mood-button" type="button" data-mood="prt_sad"><span class="mood-emoji">☂</span> Sad</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="animation-section" aria-label="Mina's animation library">
+        <div class="animation-heading">
+          <div>
+            <h2>Animation library <span id="animationTotal" class="quest-count"></span></h2>
+            <p>Every sheet in Mina's character set, ready to play in the scene.</p>
+          </div>
+          <button id="toggleAnimations" class="secondary-button" type="button" aria-expanded="true">Hide library</button>
+        </div>
+        <div id="animationGrid" class="animation-grid"></div>
+        <div class="animation-note">Tip: movement automatically switches Mina to the matching 8-way walk cycle. Select a pose to preview it in place.</div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const animations = {
+        walk_forward: { sheet: "mina_walk_forward_sheet.png", frames: 15, columns: 4, cellWidth: 188, cellHeight: 512, fps: 12, kind: "walk" },
+        walk_forward_left: { sheet: "mina_walk_forward_left_sheet.png", frames: 14, columns: 4, cellWidth: 254, cellHeight: 524, fps: 12, kind: "walk" },
+        walk_forward_right: { sheet: "mina_walk_forward_right_sheet.png", frames: 14, columns: 4, cellWidth: 254, cellHeight: 524, fps: 12, kind: "walk" },
+        walk_right: { sheet: "mina_walk_right_sheet.png", frames: 14, columns: 4, cellWidth: 284, cellHeight: 514, fps: 12, kind: "walk" },
+        walk_back_right: { sheet: "mina_walk_back_right_sheet.png", frames: 15, columns: 4, cellWidth: 238, cellHeight: 514, fps: 12, kind: "walk" },
+        walk_backward: { sheet: "mina_walk_backward_sheet.png", frames: 14, columns: 4, cellWidth: 184, cellHeight: 506, fps: 12, kind: "walk" },
+        walk_back_left: { sheet: "mina_walk_back_left_sheet.png", frames: 14, columns: 4, cellWidth: 254, cellHeight: 508, fps: 12, kind: "walk" },
+        walk_left: { sheet: "mina_walk_left_sheet.png", frames: 14, columns: 4, cellWidth: 284, cellHeight: 508, fps: 12, kind: "walk" },
+        idle_backward: { sheet: "mina_idle_backward_sheet.png", frames: 19, columns: 5, cellWidth: 182, cellHeight: 504, fps: 12, kind: "idle" },
+        idle_left: { sheet: "mina_idle_left_sheet.png", frames: 19, columns: 5, cellWidth: 140, cellHeight: 516, fps: 12, kind: "idle" },
+        idle_look: { sheet: "mina_idle_look_sheet.png", frames: 19, columns: 5, cellWidth: 188, cellHeight: 520, fps: 12, kind: "idle" },
+        wave: { sheet: "mina_wave_sheet.png", frames: 13, columns: 4, cellWidth: 244, cellHeight: 506, fps: 12, kind: "action" },
+        talk_forward: { sheet: "mina_talk_forward_sheet.png", frames: 19, columns: 5, cellWidth: 260, cellHeight: 516, fps: 12, kind: "action" },
+        sit_idle_right: { sheet: "mina_sit_idle_right_sheet.png", frames: 19, columns: 5, cellWidth: 352, cellHeight: 512, fps: 12, kind: "action" },
+        sit_idle_forward: { sheet: "mina_sit_idle_forward_sheet.png", frames: 19, columns: 5, cellWidth: 210, cellHeight: 516, fps: 12, kind: "action" },
+        check_phone: { sheet: "mina_check_phone_sheet.png", frames: 9, columns: 3, cellWidth: 162, cellHeight: 510, fps: 12, kind: "action" },
+        prt_blush: { sheet: "mina_prt_blush_sheet.png", frames: 19, columns: 5, cellWidth: 510, cellHeight: 530, fps: 12, kind: "portrait" },
+        prt_laugh: { sheet: "mina_prt_laugh_sheet.png", frames: 19, columns: 5, cellWidth: 460, cellHeight: 530, fps: 12, kind: "portrait" },
+        prt_surprised: { sheet: "mina_prt_surprised_sheet.png", frames: 13, columns: 4, cellWidth: 454, cellHeight: 526, fps: 12, kind: "portrait" },
+        prt_sad: { sheet: "mina_prt_sad_sheet.png", frames: 19, columns: 5, cellWidth: 472, cellHeight: 530, fps: 12, kind: "portrait" },
+        prt_flirty: { sheet: "mina_prt_flirty_sheet.png", frames: 19, columns: 5, cellWidth: 470, cellHeight: 524, fps: 12, kind: "portrait" },
+        idle_right: { sheet: "mina_idle_right_sheet.png", frames: 19, columns: 5, cellWidth: 136, cellHeight: 516, fps: 12, kind: "idle" }
+      };
+
+      const labels = {
+        walk_forward: "Walk · front", walk_forward_left: "Walk · front-left",
+        walk_forward_right: "Walk · front-right", walk_right: "Walk · right",
+        walk_back_right: "Walk · back-right", walk_backward: "Walk · back",
+        walk_back_left: "Walk · back-left", walk_left: "Walk · left",
+        idle_backward: "Idle · back", idle_left: "Idle · left", idle_look: "Idle · look",
+        idle_right: "Idle · right", wave: "Wave hello", talk_forward: "Talk",
+        sit_idle_right: "Sit · right", sit_idle_forward: "Sit · front",
+        check_phone: "Check phone", prt_blush: "Portrait · blush",
+        prt_laugh: "Portrait · laugh", prt_surprised: "Portrait · surprised",
+        prt_sad: "Portrait · sad", prt_flirty: "Portrait · flirty"
+      };
+
+      const imageCache = new Map();
+      const canvas = document.getElementById("game");
+      const ctx = canvas.getContext("2d");
+      const portraitCanvas = document.getElementById("portrait");
+      const portraitCtx = portraitCanvas.getContext("2d");
+      const statusNode = document.getElementById("canvasStatus");
+      const toastNode = document.getElementById("toast");
+      const player = { x: .49, y: .53, facing: "forward", manualAnimation: null, mood: "prt_laugh" };
+      const keys = new Set();
+      const shards = [
+        { x: .22, y: .32, found: false },
+        { x: .72, y: .29, found: false },
+        { x: .37, y: .62, found: false },
+        { x: .78, y: .72, found: false },
+        { x: .56, y: .87, found: false }
+      ];
+      let width = 0, height = 0, dpr = 1, elapsed = 0, lastTime = 0;
+      let lastToastAt = 0, soundOn = false;
+      let audioContext = null, rainSource = null, rainGain = null;
+      let actionMessage = "";
+      let actionMessageUntil = 0;
+
+      const cardinalIdle = {
+        forward: "idle_look", backward: "idle_backward",
+        left: "idle_left", right: "idle_right"
+      };
+
+      function loadAnimation(name) {
+        if (!animations[name]) return Promise.reject(new Error("Unknown animation: " + name));
+        if (imageCache.has(name)) return imageCache.get(name);
+        const descriptor = animations[name];
+        const image = new Image();
+        const promise = new Promise((resolve, reject) => {
+          image.onload = () => resolve({ image, descriptor });
+          image.onerror = () => {
+            imageCache.delete(name);
+            reject(new Error("Could not load " + descriptor.sheet));
+          };
+        });
+        image.src = descriptor.sheet;
+        imageCache.set(name, promise);
+        return promise;
+      }
+
+      function setStatus(message, isError) {
+        statusNode.textContent = message;
+        statusNode.classList.toggle("error", Boolean(isError));
+      }
+
+      function toast(message) {
+        toastNode.textContent = message;
+        toastNode.classList.add("visible");
+        lastToastAt = performance.now() + 2100;
+      }
+
+      function safeAction(name, message) {
+        player.manualAnimation = name;
+        loadAnimation(name).then(() => {
+          setStatus("Mina is here · ready to explore", false);
+          if (message) toast(message);
+        }).catch((error) => {
+          player.manualAnimation = null;
+          setStatus(error.message, true);
+        });
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const portraitRect = portraitCanvas.getBoundingClientRect();
+        portraitCanvas.width = Math.max(1, Math.round(portraitRect.width * dpr));
+        portraitCanvas.height = Math.max(1, Math.round(portraitRect.height * dpr));
+        portraitCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function project(x, y) {
+        const depth = Math.max(0, Math.min(1, y));
+        const left = width * (.25 - .15 * depth);
+        const right = width * (.75 + .15 * depth);
+        return {
+          x: left + (right - left) * x,
+          y: height * (.365 + .495 * depth),
+          depth
+        };
+      }
+
+      function drawBackground() {
+        const sky = ctx.createLinearGradient(0, 0, 0, height);
+        sky.addColorStop(0, "#171729");
+        sky.addColorStop(.42, "#29243b");
+        sky.addColorStop(.67, "#3b3046");
+        sky.addColorStop(1, "#171823");
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, width, height);
+
+        const glow = ctx.createRadialGradient(width * .78, height * .23, 3, width * .78, height * .23, width * .33);
+        glow.addColorStop(0, "rgba(228, 174, 170, .22)");
+        glow.addColorStop(.35, "rgba(157, 121, 177, .10)");
+        glow.addColorStop(1, "rgba(130, 105, 163, 0)");
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height * .65);
+
+        ctx.save();
+        ctx.globalAlpha = .8;
+        ctx.fillStyle = "#e8d5be";
+        ctx.beginPath();
+        ctx.arc(width * .78, height * .18, Math.min(22, width * .026), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.beginPath();
+        ctx.arc(width * .79, height * .17, Math.min(21, width * .025), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        drawStars();
+        drawSkyline();
+        drawMarketLanterns();
+        drawGround();
+      }
+
+      function drawStars() {
+        for (let i = 0; i < 32; i++) {
+          const x = ((i * 83 + 31) % 997) / 997 * width;
+          const y = ((i * 47 + 13) % 251) / 251 * height * .34;
+          const twinkle = .35 + .35 * Math.sin(elapsed * 1.7 + i * 2.8);
+          ctx.fillStyle = `rgba(240, 225, 251, ${twinkle})`;
+          ctx.beginPath();
+          ctx.arc(x, y, i % 5 === 0 ? 1.3 : .8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      function drawSkyline() {
+        const baseline = height * .39;
+        const buildings = [
+          [.00, .12, .17], [.11, .13, .22], [.23, .095, .14], [.33, .13, .24],
+          [.45, .11, .17], [.56, .12, .22], [.68, .10, .16], [.77, .12, .23], [.9, .14, .18]
+        ];
+        buildings.forEach(([x, w, h], index) => {
+          const bx = x * width, bw = w * width, bh = h * height;
+          ctx.fillStyle = index % 2 ? "#201f31" : "#1c1c2b";
+          ctx.fillRect(bx, baseline - bh, bw, bh + height * .04);
+          ctx.fillStyle = "rgba(179, 159, 202, .16)";
+          for (let row = 0; row < 3; row++) {
+            for (let col = 0; col < 3; col++) {
+              const wx = bx + 8 + col * Math.max(11, bw * .27);
+              const wy = baseline - bh + 10 + row * 17;
+              if (wx < bx + bw - 4 && wy < baseline - 5) {
+                ctx.fillStyle = (row + col + index) % 3 === 0 ? "rgba(244, 204, 148, .36)" : "rgba(153, 149, 195, .16)";
+                ctx.fillRect(wx, wy, 4, 6);
+              }
+            }
+          }
+        });
+        const haze = ctx.createLinearGradient(0, height * .3, 0, height * .48);
+        haze.addColorStop(0, "rgba(62, 49, 73, 0)");
+        haze.addColorStop(1, "rgba(110, 76, 96, .24)");
+        ctx.fillStyle = haze;
+        ctx.fillRect(0, height * .3, width, height * .2);
+      }
+
+      function drawMarketLanterns() {
+        const points = [project(.1, .05), project(.9, .05)];
+        points.forEach((point, index) => {
+          const x = index === 0 ? width * .13 : width * .87;
+          const y = height * .34;
+          const color = index === 0 ? "255, 175, 143" : "174, 150, 255";
+          ctx.strokeStyle = "rgba(18, 17, 27, .7)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x, y - 45);
+          ctx.lineTo(x, y - 8);
+          ctx.stroke();
+          ctx.fillStyle = `rgba(${color}, .75)`;
+          ctx.beginPath();
+          ctx.ellipse(x, y, 13, 19, 0, 0, Math.PI * 2);
+          ctx.fill();
+          const lanternGlow = ctx.createRadialGradient(x, y, 1, x, y, 65);
+          lanternGlow.addColorStop(0, `rgba(${color}, .22)`);
+          lanternGlow.addColorStop(1, `rgba(${color}, 0)`);
+          ctx.fillStyle = lanternGlow;
+          ctx.fillRect(x - 65, y - 65, 130, 130);
+        });
+      }
+
+      function drawGround() {
+        const leftTop = width * .25, rightTop = width * .75;
+        const leftBottom = width * .1, rightBottom = width * .9;
+        const top = height * .365, bottom = height * .86;
+        const ground = ctx.createLinearGradient(0, top, 0, bottom);
+        ground.addColorStop(0, "#343043");
+        ground.addColorStop(.44, "#302d3b");
+        ground.addColorStop(1, "#242632");
+        ctx.beginPath();
+        ctx.moveTo(leftTop, top);
+        ctx.lineTo(rightTop, top);
+        ctx.lineTo(rightBottom, bottom);
+        ctx.lineTo(leftBottom, bottom);
+        ctx.closePath();
+        ctx.fillStyle = ground;
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(leftTop, top);
+        ctx.lineTo(rightTop, top);
+        ctx.lineTo(rightBottom, bottom);
+        ctx.lineTo(leftBottom, bottom);
+        ctx.closePath();
+        ctx.clip();
+
+        const reflection = ctx.createRadialGradient(width * .62, height * .57, 0, width * .62, height * .57, width * .32);
+        reflection.addColorStop(0, "rgba(172, 119, 193, .15)");
+        reflection.addColorStop(1, "rgba(172, 119, 193, 0)");
+        ctx.fillStyle = reflection;
+        ctx.fillRect(0, top, width, bottom - top);
+
+        ctx.strokeStyle = "rgba(202, 189, 221, .095)";
+        ctx.lineWidth = 1;
+        for (let i = 0; i <= 8; i++) {
+          const t = i / 8;
+          const y = top + Math.pow(t, 1.3) * (bottom - top);
+          ctx.beginPath();
+          ctx.moveTo(leftTop - 20 * t, y);
+          ctx.lineTo(rightTop + 20 * t, y);
+          ctx.stroke();
+        }
+        for (let i = 0; i <= 10; i++) {
+          const t = i / 10;
+          ctx.beginPath();
+          ctx.moveTo(width * (.25 + .5 * t), top);
+          ctx.lineTo(width * (.1 + .8 * t), bottom);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.strokeStyle = "rgba(213, 188, 236, .22)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(leftTop, top);
+        ctx.lineTo(leftBottom, bottom);
+        ctx.moveTo(rightTop, top);
+        ctx.lineTo(rightBottom, bottom);
+        ctx.stroke();
+        drawBench();
+        drawPlanters();
+      }
+
+      function drawBench() {
+        const point = project(.79, .53);
+        const scale = .68 + point.depth * .38;
+        const w = 62 * scale, h = 25 * scale;
+        ctx.save();
+        ctx.translate(point.x, point.y);
+        ctx.fillStyle = "rgba(0, 0, 0, .24)";
+        ctx.beginPath();
+        ctx.ellipse(0, 3 * scale, w * .62, 9 * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#292532";
+        ctx.fillRect(-w * .47, -h * .72, w * .94, 8 * scale);
+        ctx.fillStyle = "#716174";
+        ctx.fillRect(-w * .5, -h, w, 7 * scale);
+        ctx.fillStyle = "#4b4054";
+        ctx.fillRect(-w * .5, -h - 8 * scale, w, 5 * scale);
+        ctx.strokeStyle = "#797082";
+        ctx.lineWidth = 2 * scale;
+        ctx.beginPath();
+        ctx.moveTo(-w * .36, -h * .66);
+        ctx.lineTo(-w * .43, 0);
+        ctx.moveTo(w * .36, -h * .66);
+        ctx.lineTo(w * .43, 0);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawPlanters() {
+        [.06, .94].forEach((x, index) => {
+          const point = project(x, .18);
+          const scale = .65;
+          ctx.save();
+          ctx.translate(point.x, point.y);
+          ctx.fillStyle = "rgba(0, 0, 0, .25)";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 32 * scale, 7 * scale, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = index ? "#493b51" : "#3e4850";
+          ctx.fillRect(-25 * scale, -15 * scale, 50 * scale, 15 * scale);
+          ctx.fillStyle = "#6e526d";
+          ctx.fillRect(-25 * scale, -17 * scale, 50 * scale, 3 * scale);
+          for (let i = 0; i < 5; i++) {
+            const bx = (i - 2) * 9 * scale;
+            ctx.fillStyle = i % 2 ? "#3d5a50" : "#4b695b";
+            ctx.beginPath();
+            ctx.ellipse(bx, -23 * scale - (i % 2) * 4, 8 * scale, 13 * scale, (i - 2) * .15, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+      }
+
+      function directionFromVector(dx, dy) {
+        if (dx === 0 && dy === 0) return player.facing;
+        const horizontal = Math.abs(dx) > .32;
+        const vertical = Math.abs(dy) > .32;
+        if (vertical && horizontal) {
+          if (dy < 0) return dx < 0 ? "back_left" : "back_right";
+          return dx < 0 ? "forward_left" : "forward_right";
+        }
+        if (horizontal) return dx < 0 ? "left" : "right";
+        return dy < 0 ? "backward" : "forward";
+      }
+
+      function getWalkName(direction) {
+        return "walk_" + direction;
+      }
+
+      function nearestIdle(direction) {
+        if (direction === "backward" || direction === "back_left" || direction === "back_right") return "idle_backward";
+        if (direction === "left" || direction === "forward_left") return "idle_left";
+        if (direction === "right" || direction === "forward_right") return "idle_right";
+        return "idle_look";
+      }
+
+      function getCurrentAnimation(moving) {
+        if (moving) return getWalkName(player.facing);
+        if (player.manualAnimation && animations[player.manualAnimation] && animations[player.manualAnimation].kind !== "portrait") {
+          return player.manualAnimation;
+        }
+        return nearestIdle(player.facing);
+      }
+
+      function drawAnimation(name, point, destHeight, now) {
+        const cached = imageCache.get(name);
+        if (!cached) {
+          loadAnimation(name).catch(error => setStatus(error.message, true));
+          return;
+        }
+        cached.then(({ image, descriptor }) => {
+          const frameIndex = Math.floor(now / 1000 * descriptor.fps) % descriptor.frames;
+          const sx = (frameIndex % descriptor.columns) * descriptor.cellWidth;
+          const sy = Math.floor(frameIndex / descriptor.columns) * descriptor.cellHeight;
+          const destWidth = destHeight * descriptor.cellWidth / descriptor.cellHeight;
+          ctx.drawImage(image, sx, sy, descriptor.cellWidth, descriptor.cellHeight,
+            point.x - destWidth / 2, point.y - destHeight, destWidth, destHeight);
+        }).catch(() => {});
+      }
+
+      function drawShard(shard, index) {
+        if (shard.found) return;
+        const point = project(shard.x, shard.y);
+        const pulse = .85 + .15 * Math.sin(elapsed * 3.2 + index * 1.8);
+        const radius = (4 + 3 * point.depth) * pulse;
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        const aura = ctx.createRadialGradient(point.x, point.y - 17 * pulse, 1, point.x, point.y - 17 * pulse, 28 * pulse);
+        aura.addColorStop(0, "rgba(255, 226, 154, .36)");
+        aura.addColorStop(1, "rgba(255, 226, 154, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(point.x, point.y - 17 * pulse, 28 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalCompositeOperation = "source-over";
+        ctx.fillStyle = "#f4d793";
+        ctx.shadowColor = "rgba(255, 218, 132, .9)";
+        ctx.shadowBlur = 12;
+        ctx.save();
+        ctx.translate(point.x, point.y - 17 * pulse);
+        ctx.rotate(elapsed * .55 + index);
+        ctx.beginPath();
+        ctx.moveTo(0, -radius);
+        ctx.lineTo(radius * .34, -radius * .34);
+        ctx.lineTo(radius, 0);
+        ctx.lineTo(radius * .34, radius * .34);
+        ctx.lineTo(0, radius);
+        ctx.lineTo(-radius * .34, radius * .34);
+        ctx.lineTo(-radius, 0);
+        ctx.lineTo(-radius * .34, -radius * .34);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        ctx.restore();
+        ctx.strokeStyle = "rgba(255, 231, 173, .44)";
+        ctx.beginPath();
+        ctx.moveTo(point.x, point.y - 6);
+        ctx.lineTo(point.x, point.y + 2);
+        ctx.stroke();
+      }
+
+      function updateGame(dt) {
+        let dx = 0, dy = 0;
+        if (keys.has("ArrowLeft") || keys.has("a")) dx -= 1;
+        if (keys.has("ArrowRight") || keys.has("d")) dx += 1;
+        if (keys.has("ArrowUp") || keys.has("w")) dy -= 1;
+        if (keys.has("ArrowDown") || keys.has("s")) dy += 1;
+        const length = Math.hypot(dx, dy);
+        const moving = length > 0;
+        if (moving) {
+          dx /= length;
+          dy /= length;
+          player.x = Math.max(.035, Math.min(.965, player.x + dx * dt * .34));
+          player.y = Math.max(.04, Math.min(.96, player.y + dy * dt * .29));
+          player.facing = directionFromVector(dx, dy);
+          player.manualAnimation = null;
+        }
+
+        shards.forEach((shard, index) => {
+          if (shard.found) return;
+          const distance = Math.hypot((player.x - shard.x) * .8, player.y - shard.y);
+          if (distance < .07) {
+            shard.found = true;
+            updateInventory();
+            toast(index === 0 ? "A little piece of starlight. Mina smiles." : "Star fragment found ✦");
+            if (shards.every(item => item.found)) {
+              document.getElementById("winOverlay").hidden = false;
+              safeAction("wave");
+            }
+          }
+        });
+      }
+
+      function drawPlayer(now) {
+        const point = project(player.x, player.y);
+        const moving = [...keys].some(key => ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "a", "s", "d", "w"].includes(key));
+        const animationName = getCurrentAnimation(moving);
+        const scale = .62 + point.depth * .52;
+        const destHeight = Math.min(310, 226 * scale);
+
+        ctx.fillStyle = `rgba(10, 9, 17, ${.28 + point.depth * .17})`;
+        ctx.beginPath();
+        ctx.ellipse(point.x, point.y - 2, 14 * scale, 4.5 * scale, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!imageCache.has(animationName)) {
+          loadAnimation(animationName).catch(error => setStatus(error.message, true));
+        }
+        drawAnimation(animationName, point, destHeight, now);
+
+        if (actionMessage && now < actionMessageUntil) {
+          ctx.save();
+          ctx.font = "11px system-ui, sans-serif";
+          const bubbleW = ctx.measureText(actionMessage).width + 22;
+          const bubbleY = point.y - destHeight - 22;
+          ctx.fillStyle = "rgba(250, 245, 255, .94)";
+          roundRect(ctx, point.x - bubbleW / 2, bubbleY - 15, bubbleW, 24, 10);
+          ctx.fill();
+          ctx.fillStyle = "#3e3651";
+          ctx.textAlign = "center";
+          ctx.fillText(actionMessage, point.x, bubbleY + 1);
+          ctx.restore();
+        }
+      }
+
+      function roundRect(context, x, y, w, h, radius) {
+        context.beginPath();
+        context.roundRect(x, y, w, h, radius);
+      }
+
+      function render(now) {
+        const dt = lastTime ? Math.min((now - lastTime) / 1000, .05) : 0;
+        lastTime = now;
+        elapsed += dt;
+        updateGame(dt);
+        ctx.clearRect(0, 0, width, height);
+        drawBackground();
+
+        const objects = shards.map((shard, index) => ({ y: shard.y, draw: () => drawShard(shard, index) }));
+        const benchDepth = .53;
+        objects.push({ y: benchDepth, draw: () => {} });
+        objects.push({ y: player.y, draw: () => drawPlayer(now) });
+        objects.sort((a, b) => a.y - b.y);
+        objects.forEach(object => object.draw());
+
+        drawAtmosphere(now);
+        if (now > lastToastAt) toastNode.classList.remove("visible");
+        drawPortrait(now);
+        requestAnimationFrame(render);
+      }
+
+      function drawAtmosphere(now) {
+        const vignette = ctx.createRadialGradient(width * .5, height * .46, height * .18, width * .5, height * .46, height * .9);
+        vignette.addColorStop(.55, "rgba(8, 8, 18, 0)");
+        vignette.addColorStop(1, "rgba(7, 7, 15, .34)");
+        ctx.fillStyle = vignette;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      function drawPortrait(now) {
+        const name = player.mood || "prt_laugh";
+        const entry = imageCache.get(name);
+        const rect = portraitCanvas.getBoundingClientRect();
+        const pw = rect.width, ph = rect.height;
+        portraitCtx.clearRect(0, 0, pw, ph);
+        portraitCtx.fillStyle = "#282438";
+        portraitCtx.fillRect(0, 0, pw, ph);
+        if (!entry) {
+          loadAnimation(name).catch(error => setStatus(error.message, true));
+          return;
+        }
+        entry.then(({ image, descriptor }) => {
+          const frameIndex = Math.floor(now / 1000 * descriptor.fps) % descriptor.frames;
+          const sx = (frameIndex % descriptor.columns) * descriptor.cellWidth;
+          const sy = Math.floor(frameIndex / descriptor.columns) * descriptor.cellHeight;
+          const frameRatio = descriptor.cellWidth / descriptor.cellHeight;
+          const destW = Math.min(pw * 1.16, ph * frameRatio);
+          const destH = destW / frameRatio;
+          portraitCtx.clearRect(0, 0, pw, ph);
+          portraitCtx.drawImage(image, sx, sy, descriptor.cellWidth, descriptor.cellHeight,
+            (pw - destW) / 2, ph - destH + 10, destW, destH);
+        }).catch(() => {});
+      }
+
+      function updateInventory() {
+        const count = shards.filter(shard => shard.found).length;
+        document.getElementById("score").textContent = count + " / " + shards.length;
+        document.getElementById("questCount").textContent = count + " / " + shards.length;
+        document.getElementById("progressFill").style.width = (count / shards.length * 100) + "%";
+        document.querySelectorAll(".shard-slot").forEach((slot, index) => slot.classList.toggle("found", index < count));
+      }
+
+      function interact() {
+        const bench = { x: .79, y: .53 };
+        if (Math.hypot((player.x - bench.x) * .8, player.y - bench.y) < .15) {
+          safeAction("sit_idle_forward", "A minute to rest under the lanterns.");
+          return;
+        }
+        const nearbyShard = shards.some(shard => !shard.found &&
+          Math.hypot((player.x - shard.x) * .8, player.y - shard.y) < .14);
+        if (nearbyShard) {
+          toast("Walk a little closer to pick it up.");
+          return;
+        }
+        safeAction("talk_forward", "Mina hums along with the distant train.");
+      }
+
+      function resetGame() {
+        player.x = .49;
+        player.y = .53;
+        player.facing = "forward";
+        player.manualAnimation = null;
+        shards.forEach(shard => shard.found = false);
+        document.getElementById("winOverlay").hidden = true;
+        updateInventory();
+        toast("A fresh little walk begins.");
+      }
+
+      function buildAnimationLibrary() {
+        const grid = document.getElementById("animationGrid");
+        const entries = Object.entries(animations);
+        document.getElementById("animationTotal").textContent = "· " + entries.length + " sheets";
+        entries.forEach(([name, descriptor]) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "animation-button";
+          button.dataset.animation = name;
+          button.innerHTML = `<span class="animation-label">${labels[name] || name}</span><span class="animation-type">${descriptor.kind}</span>`;
+          button.addEventListener("click", () => {
+            if (descriptor.kind === "portrait") {
+              setMood(name);
+              player.manualAnimation = null;
+              button.classList.add("active");
+              setTimeout(() => button.classList.remove("active"), 700);
+              return;
+            }
+            safeAction(name, labels[name] + " · playing");
+            grid.querySelectorAll(".animation-button").forEach(item => item.classList.toggle("active", item === button));
+          });
+          grid.appendChild(button);
+        });
+      }
+
+      function setMood(name) {
+        player.mood = name;
+        document.querySelectorAll(".mood-button").forEach(button => button.classList.toggle("active", button.dataset.mood === name));
+        loadAnimation(name).then(() => setStatus("Mina is here · ready to explore", false))
+          .catch(error => setStatus(error.message, true));
+      }
+
+      document.addEventListener("keydown", event => {
+        const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        if (["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " "].includes(event.key)) event.preventDefault();
+        keys.add(key);
+        if (event.repeat) return;
+        if (key === "e") interact();
+        if (key === "f") {
+          safeAction("wave", "Mina waves at someone across the street.");
+          actionMessage = "oh, hi!";
+          actionMessageUntil = performance.now() + 1800;
+        }
+        if (key === "c") safeAction("check_phone", "No new messages. Just the time.");
+        if (key === "q") safeAction("talk_forward", "The last train is still a little while away.");
+        if (key === "Escape") player.manualAnimation = null;
+      });
+
+      document.addEventListener("keyup", event => {
+        const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+        keys.delete(key);
+      });
+
+      window.addEventListener("blur", () => keys.clear());
+      window.addEventListener("resize", resizeCanvas);
+      document.querySelectorAll("[data-action]").forEach(button => {
+        button.addEventListener("click", () => {
+          const name = button.dataset.action;
+          safeAction(name, labels[name] + " · playing");
+          if (name === "wave") {
+            actionMessage = "oh, hi!";
+            actionMessageUntil = performance.now() + 1800;
+          }
+        });
+      });
+      document.querySelectorAll("[data-mood]").forEach(button => {
+        button.addEventListener("click", () => setMood(button.dataset.mood));
+      });
+      document.querySelectorAll(".dpad button").forEach(button => {
+        const direction = button.dataset.dir;
+        const keyByDirection = { up: "ArrowUp", down: "ArrowDown", left: "ArrowLeft", right: "ArrowRight" };
+        const press = event => {
+          event.preventDefault();
+          keys.add(keyByDirection[direction]);
+          button.setPointerCapture?.(event.pointerId);
+        };
+        const release = event => {
+          event.preventDefault();
+          keys.delete(keyByDirection[direction]);
+        };
+        button.addEventListener("pointerdown", press);
+        button.addEventListener("pointerup", release);
+        button.addEventListener("pointercancel", release);
+        button.addEventListener("lostpointercapture", release);
+      });
+
+      document.getElementById("resetButton").addEventListener("click", resetGame);
+      document.getElementById("restartButton").addEventListener("click", resetGame);
+      document.getElementById("toggleAnimations").addEventListener("click", event => {
+        const grid = document.getElementById("animationGrid");
+        const hidden = !grid.hidden;
+        grid.hidden = hidden;
+        document.querySelector(".animation-note").hidden = hidden;
+        event.currentTarget.textContent = hidden ? "Show library" : "Hide library";
+        event.currentTarget.setAttribute("aria-expanded", String(!hidden));
+      });
+      document.getElementById("soundToggle").addEventListener("click", async event => {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+          toast("Ambient audio is not supported in this browser.");
+          return;
+        }
+        try {
+          audioContext = audioContext || new AudioContextClass();
+          await audioContext.resume();
+          if (!soundOn) {
+            const buffer = audioContext.createBuffer(1, audioContext.sampleRate * 2, audioContext.sampleRate);
+            const samples = buffer.getChannelData(0);
+            for (let i = 0; i < samples.length; i++) samples[i] = (Math.random() * 2 - 1) * .2;
+            rainSource = audioContext.createBufferSource();
+            rainSource.buffer = buffer;
+            rainSource.loop = true;
+            const filter = audioContext.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.value = 850;
+            rainGain = audioContext.createGain();
+            rainGain.gain.setValueAtTime(0, audioContext.currentTime);
+            rainGain.gain.linearRampToValueAtTime(.035, audioContext.currentTime + .6);
+            rainSource.connect(filter);
+            filter.connect(rainGain);
+            rainGain.connect(audioContext.destination);
+            rainSource.start();
+            soundOn = true;
+          } else {
+            const sourceToStop = rainSource;
+            rainGain.gain.setTargetAtTime(0, audioContext.currentTime, .08);
+            window.setTimeout(() => sourceToStop.stop(), 500);
+            rainSource = null;
+            rainGain = null;
+            soundOn = false;
+          }
+          event.currentTarget.setAttribute("aria-pressed", String(soundOn));
+          event.currentTarget.textContent = soundOn ? "♪" : "♫";
+          toast(soundOn ? "Soft rain, just for this walk." : "Ambient rain off.");
+        } catch (error) {
+          setStatus("Ambient audio unavailable: " + error.message, true);
+        }
+      });
+
+      buildAnimationLibrary();
+      resizeCanvas();
+      Promise.all([loadAnimation("idle_look"), loadAnimation("prt_laugh")])
+        .then(() => setStatus("Mina is here · ready to explore", false))
+        .catch(error => setStatus(error.message, true));
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>

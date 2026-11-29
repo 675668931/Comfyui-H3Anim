@@ -1,0 +1,392 @@
+{
+  "styles": {
+    "Match Reference (Auto)": {
+      "subject_tag": "character",
+      "style_line": "preserving the exact visual rendering style, linework, shading, textures, and proportions of <Picture 1>",
+      "desc_style": "The target video strictly preserves the exact rendering style, linework, shading, and texture detail of <Picture 1>, with zero motion blur,"
+    },
+    "Realistic Pixel Art (Daggerfall 2.5D)": {
+      "subject_tag": "realistic pixel-art character",
+      "style_line": "preserving their crisp realistic pixel-art aesthetic, realistic proportions, sharp pixel edges, and clean dark outlines",
+      "desc_style": "The target video uses crisp realistic pixel art with realistic human proportions, sharp hard pixel edges, distinct pixel blocks, rich cel-shaded bands, zero anti-aliasing, zero motion blur,"
+    },
+    "Crisp Pixel Art (Retro Sprite)": {
+      "subject_tag": "pixel-art game sprite",
+      "style_line": "preserving their bold dark outlines, distinct pixel blocks, and crisp pixel-art palette",
+      "desc_style": "The target video uses crisp hand-crafted pixel art with distinct visible pixel blocks, bold dark outlines, clean shading bands, zero anti-aliasing, zero motion blur,"
+    },
+    "Realistic Studio (Photoreal)": {
+      "subject_tag": "realistic character",
+      "style_line": "preserving their photorealistic facial identity, skin texture, hair strands, and natural clothing materials",
+      "desc_style": "The target video uses crisp photorealistic studio rendering with natural skin and fabric textures, zero motion blur,"
+    },
+    "2D Anime / VN Cel-Shaded": {
+      "subject_tag": "anime cel-shaded character",
+      "style_line": "preserving their clean anime linework, vibrant cel-shading, and crisp silhouette",
+      "desc_style": "The target video uses crisp 2D anime visual-novel rendering with clean dark linework, vibrant flat cel-shading, zero motion blur,"
+    },
+    "Stylized 3D Character": {
+      "subject_tag": "stylized 3D character",
+      "style_line": "preserving their clean stylized 3D form, smooth materials, and proportions",
+      "desc_style": "The target video uses clean stylized 3D game-character rendering with crisp silhouettes, zero motion blur,"
+    }
+  },
+  "backdrops": {
+    "Neutral Gray (#808080)": "soft even shadowless studio lighting, and a solid flat neutral gray (#808080) studio backdrop",
+    "Green Screen (#00FF00)": "soft even shadowless studio lighting, and a solid flat bright green (#00FF00) chroma backdrop",
+    "Dark Studio (#202228)": "soft even shadowless lighting, and a solid flat dark charcoal studio backdrop",
+    "White Studio (#FFFFFF)": "soft even shadowless lighting, and a solid flat pure white studio backdrop"
+  },
+  "animations": {
+    "Custom (Use Prompt Box)": {
+      "category": "Custom",
+      "tag_words": "custom_anim",
+      "tag_compass": "custom_anim",
+      "duration_sec": 2.0,
+      "cyclic": false,
+      "template": ""
+    },
+
+    "Walk - Forward (S)": {
+      "category": "8-Dir Walk",
+      "tag_words": "walk_forward",
+      "tag_compass": "walk_s",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> walking steadily in place facing straight forward toward the camera.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked eye-level full-body shot frames <Subject 1> centered with ample headroom and floor margin; the camera never pans, tilts, or zooms. Facing straight toward the camera on one fixed horizontal floor baseline, <Subject 1> walks smoothly in place with alternating knees lifting naturally toward the viewer, steady foot planting, subtle shoulder counter-rotation, and relaxed arm swings. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Walk - Forward-Right (SE)": {
+      "category": "8-Dir Walk",
+      "tag_words": "walk_forward_right",
+      "tag_compass": "walk_se",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> walking smoothly in place facing diagonally forward-right at a 45-degree three-quarter front angle.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with ample headroom and floor margin; the camera does not move. Oriented strictly at a 45-degree three-quarter front-right angle on a fixed floor baseline, <Subject 1> walks steadily in place with alternating diagonal strides, smooth heel-to-toe contact, natural counter-swinging arms, and gentle trailing motion in loose hair or clothing. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Walk - Right (E)": {
+      "category": "8-Dir Walk",
+      "tag_words": "walk_right",
+      "tag_compass": "walk_e",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> walking smoothly in place facing strictly right in a 90-degree side profile.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body wide shot frames <Subject 1> centered with generous headroom and floor margin; the camera never pans or zooms. Standing in a strict 90-degree right-facing side profile on one fixed horizontal floor baseline, <Subject 1> walks steadily in place with full alternating strides, opposite counter-swinging arms, smooth weight transfer, and natural secondary motion in loose hair or clothing. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Walk - Back-Right (NE)": {
+      "category": "8-Dir Walk",
+      "tag_words": "walk_back_right",
+      "tag_compass": "walk_ne",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, hairstyle or headgear, back outfit details, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> walking steadily in place facing diagonally away at a 45-degree three-quarter back-right angle.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - hairstyle or headgear, back outfit details, proportions, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with ample headroom and floor margin; the camera does not move. Oriented at a 45-degree three-quarter back-right angle (facing diagonally away and to the right) on a fixed floor baseline, <Subject 1> walks smoothly in place with alternating legs, visible footwear soles lifting naturally on each back-swing, and counter-swinging arms. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Walk - Backward (N)": {
+      "category": "8-Dir Walk",
+      "tag_words": "walk_backward",
+      "tag_compass": "walk_n",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, hairstyle or headgear, back outfit details, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> walking steadily in place facing directly away from the camera.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - hairstyle or headgear, back silhouette, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked eye-level full-body shot frames <Subject 1> centered; the camera stays completely still. Facing strictly away from the camera on a fixed horizontal floor baseline, <Subject 1> walks smoothly in place with alternating legs, footwear soles lifting naturally on each back-swing, and balanced arm swings. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Walk - Back-Left (NW)": {
+      "category": "8-Dir Walk",
+      "tag_words": "walk_back_left",
+      "tag_compass": "walk_nw",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, hairstyle or headgear, back outfit details, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> walking steadily in place facing diagonally away at a 45-degree three-quarter back-left angle.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - hairstyle or headgear, back outfit details, proportions, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with ample headroom and floor margin; the camera does not move. Oriented at a 45-degree three-quarter back-left angle (facing diagonally away and to the left) on a fixed floor baseline, <Subject 1> walks smoothly in place with alternating legs and counter-swinging arms. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Walk - Left (W)": {
+      "category": "8-Dir Walk",
+      "tag_words": "walk_left",
+      "tag_compass": "walk_w",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> walking smoothly in place facing strictly left in a 90-degree side profile.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body wide shot frames <Subject 1> centered with generous headroom and floor margin; the camera never pans or zooms. Standing in a strict 90-degree left-facing side profile on one fixed horizontal floor baseline, <Subject 1> walks steadily in place with full alternating strides, opposite counter-swinging arms, and smooth weight transfer. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Walk - Forward-Left (SW)": {
+      "category": "8-Dir Walk",
+      "tag_words": "walk_forward_left",
+      "tag_compass": "walk_sw",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> walking smoothly in place facing diagonally forward-left at a 45-degree three-quarter front angle.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle or headgear, proportions, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with ample headroom and floor margin; the camera does not move. Oriented strictly at a 45-degree three-quarter front-left angle on a fixed floor baseline, <Subject 1> walks steadily in place with alternating diagonal strides, smooth heel-to-toe contact, and natural counter-swinging arms. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+
+    "Run - Forward (S)": {
+      "category": "8-Dir Run",
+      "tag_words": "run_forward",
+      "tag_compass": "run_s",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> running energetically in place toward the camera.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, outfit, footwear, and visual style from <Picture 1> stay intact during fast motion.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera stays completely still. Facing directly toward the camera on a fixed floor baseline, <Subject 1> leans slightly forward and runs athletically in place with brisk knee drives and bent elbows pumping naturally in opposition. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Run - Forward-Right (SE)": {
+      "category": "8-Dir Run",
+      "tag_words": "run_forward_right",
+      "tag_compass": "run_se",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> running athletically in place facing 45-degree three-quarter front-right.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body wide shot frames <Subject 1> centered; the camera does not move. Oriented at a 45-degree front-right angle on a fixed floor baseline, <Subject 1> leans forward and runs smoothly in place with high knee drives, energetic back push-offs, and bent arms pumping in opposition. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Run - Right (E)": {
+      "category": "8-Dir Run",
+      "tag_words": "run_right",
+      "tag_compass": "run_e",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> running athletically in place facing strictly right in a 90-degree side profile.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body wide shot frames <Subject 1> centered with wide horizontal margin; the camera does not pan or zoom. Facing strictly right in a 90-degree side profile on a fixed floor baseline, <Subject 1> leans forward and runs smoothly in place with brisk opposing arm pumps, high knee drives, and loose hair or fabric trailing backward. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Run - Back-Right (NE)": {
+      "category": "8-Dir Run",
+      "tag_words": "run_back_right",
+      "tag_compass": "run_ne",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, hairstyle or headgear, back outfit details, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> running in place facing 45-degree three-quarter back-right.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - back outfit details, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera never moves. Oriented at a 45-degree back-right angle on a fixed floor baseline, <Subject 1> runs smoothly in place with strong opposing arm swings and brisk alternating foot kicks. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Run - Backward (N)": {
+      "category": "8-Dir Run",
+      "tag_words": "run_backward",
+      "tag_compass": "run_n",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, hairstyle or headgear, back outfit details, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> running in place facing directly away from the camera.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - back outfit details, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera stays completely still. Facing directly away from the camera on a fixed floor baseline, <Subject 1> runs smoothly in place with alternating footwear kicks and vigorous elbow swings. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Run - Back-Left (NW)": {
+      "category": "8-Dir Run",
+      "tag_words": "run_back_left",
+      "tag_compass": "run_nw",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, hairstyle or headgear, back outfit details, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> running in place facing 45-degree three-quarter back-left.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - back outfit details, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera never moves. Oriented at a 45-degree back-left angle on a fixed floor baseline, <Subject 1> runs smoothly in place with strong opposing arm swings and brisk alternating foot kicks. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Run - Left (W)": {
+      "category": "8-Dir Run",
+      "tag_words": "run_left",
+      "tag_compass": "run_w",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> running athletically in place facing strictly left in a 90-degree side profile.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body wide shot frames <Subject 1> centered with wide horizontal margin; the camera does not pan or zoom. Facing strictly left in a 90-degree side profile on a fixed floor baseline, <Subject 1> leans forward and runs smoothly in place with brisk opposing arm pumps, high knee drives, and loose hair or fabric trailing backward. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Run - Forward-Left (SW)": {
+      "category": "8-Dir Run",
+      "tag_words": "run_forward_left",
+      "tag_compass": "run_sw",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> running athletically in place facing 45-degree three-quarter front-left.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body wide shot frames <Subject 1> centered; the camera does not move. Oriented at a 45-degree front-left angle on a fixed floor baseline, <Subject 1> leans forward and runs smoothly in place with high knee drives, energetic back push-offs, and bent arms pumping in opposition. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+
+    "Idle - Forward (S)": {
+      "category": "4-Dir Idle",
+      "tag_words": "idle_forward",
+      "tag_compass": "idle_s",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> in a calm living idle breathing loop facing straight toward the camera.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - every detail and visual style from <Picture 1> remain strictly locked.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered facing forward with feet planted firmly in place; the camera does not move. <Subject 1> stands in a relaxed neutral idle stance, breathing slowly with subtle chest and shoulder rise, shifting weight gently, blinking naturally, and letting hands and clothing settle softly. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Idle - Right (E)": {
+      "category": "4-Dir Idle",
+      "tag_words": "idle_right",
+      "tag_compass": "idle_e",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> in a calm idle breathing loop facing strictly right in a 90-degree side profile.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered in a strict 90-degree right-facing side profile with feet planted firmly; the camera never moves. <Subject 1> breathes calmly with gentle chest expansion, subtle weight shift, and natural finger and hair micro-motion. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Idle - Backward (N)": {
+      "category": "4-Dir Idle",
+      "tag_words": "idle_backward",
+      "tag_compass": "idle_n",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, hairstyle or headgear, back outfit details, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> in a calm idle breathing loop facing directly away from the camera.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - hairstyle, back outfit details, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered facing strictly away from the camera with feet planted; the camera never moves. <Subject 1> breathes gently with subtle shoulder and back rise, slight casual head turn, and calm relaxed posture. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Idle - Left (W)": {
+      "category": "4-Dir Idle",
+      "tag_words": "idle_left",
+      "tag_compass": "idle_w",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle or headgear, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> in a calm idle breathing loop facing strictly left in a 90-degree side profile.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered in a strict 90-degree left-facing side profile with feet planted firmly; the camera never moves. <Subject 1> breathes calmly with gentle chest expansion, subtle weight shift, and natural finger and hair micro-motion. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Idle - Combat Guard": {
+      "category": "4-Dir Idle",
+      "tag_words": "idle_combat",
+      "tag_compass": "idle_combat",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, carried gear, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> bouncing rhythmically in a combat-ready guard idle stance.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, gear, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera stays still. Facing three-quarter right in a low balanced guard stance with knees bent and fists or weapon ready, <Subject 1> breathes steadily with light alert shoulder bounce and steady planted feet. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Idle - Looking Around": {
+      "category": "4-Dir Idle",
+      "tag_words": "idle_look",
+      "tag_compass": "idle_look",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> standing casually and glancing calmly from side to side.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with feet planted on one baseline; the camera never moves. <Subject 1> breathes gently in a casual stance, looks curiously slightly left, then calmly right, and returns eyes and head straight ahead. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+
+    "Combat - Attack / Slash Forward (S)": {
+      "category": "4-Dir Combat",
+      "tag_words": "attack_forward",
+      "tag_compass": "attack_s",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, carried gear, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> executing a quick forward melee strike toward the camera and recovering.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, gear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera stays completely still. Facing forward toward the camera, <Subject 1> coils the shoulders back briefly, snaps forward into a crisp diagonal slash or strike while stepping firmly onto one foot, and pulls smoothly back into guard. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Combat - Attack / Slash Right (E)": {
+      "category": "4-Dir Combat",
+      "tag_words": "attack_right",
+      "tag_compass": "attack_e",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, carried gear, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> executing a fast melee strike facing right and recovering to guard.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, gear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body wide shot frames <Subject 1> centered with ample horizontal margin; the camera stays completely still. Facing right in a 90-degree side combat stance, <Subject 1> coils back in a brief wind-up, snaps forward into a decisive melee slash with front foot lunging firmly on the floor line, and pulls cleanly back into guard. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Combat - Attack / Slash Backward (N)": {
+      "category": "4-Dir Combat",
+      "tag_words": "attack_backward",
+      "tag_compass": "attack_n",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, hairstyle or headgear, back outfit details, carried gear, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> executing a melee strike facing away from the camera and recovering.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - back outfit details, gear, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera stays completely still. Facing directly away from the camera, <Subject 1> twists the shoulders back in a quick wind-up, lunges forward with a decisive melee sweep, and pulls cleanly back into a ready stance. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Combat - Attack / Slash Left (W)": {
+      "category": "4-Dir Combat",
+      "tag_words": "attack_left",
+      "tag_compass": "attack_w",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, carried gear, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> executing a fast melee strike facing left and recovering to guard.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, gear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body wide shot frames <Subject 1> centered with ample horizontal margin; the camera stays completely still. Facing left in a 90-degree side combat stance, <Subject 1> coils back in a brief wind-up, snaps forward into a decisive melee slash with front foot lunging firmly on the floor line, and pulls cleanly back into guard. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Combat - Jump (Crouch-Leap-Land)": {
+      "category": "4-Dir Combat",
+      "tag_words": "jump",
+      "tag_compass": "jump",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> performing an athletic vertical jump and landing cleanly in place.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> remain consistent across crouch, apex, and landing.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body wide shot frames <Subject 1> centered with extra empty headroom above; the camera never tilts or zooms. Facing three-quarter right, <Subject 1> bends into an anticipation crouch, launches upward with arms lifting and knees slightly tucked at peak height, then descends softly onto bent knees on the exact same floor spot and straightens to standing. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Combat - Dodge / Backstep": {
+      "category": "4-Dir Combat",
+      "tag_words": "dodge",
+      "tag_compass": "dodge",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> executing an agile evasive backstep and recovering to guard.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body wide shot frames <Subject 1> centered; the camera stays completely still. Facing three-quarter right, <Subject 1> pushes sharply into a low backward hop while keeping torso guarded, lands lightly on the balls of the feet, and returns smoothly to the centered starting stance. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Combat - Hurt / Flinch": {
+      "category": "4-Dir Combat",
+      "tag_words": "hurt",
+      "tag_compass": "hurt",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> recoiling from an impact and steadying back to stance.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera stays still. Facing three-quarter right, <Subject 1> flinches sharply backward at the shoulders with a quick protective arm tuck and stumble step, then regains balance back into the initial upright stance. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+
+    "Interact - Sit Idle Forward (S)": {
+      "category": "Interactions",
+      "tag_words": "sit_idle_forward",
+      "tag_compass": "sit_s",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> seated comfortably on an invisible cafe chair facing forward with calm idle motion.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered; the camera never moves. Facing straight toward the camera while seated upright on an invisible seat with knees bent and feet resting on the floor line, <Subject 1> breathes calmly, shifts hands lightly on the lap, blinks naturally, and tilts the head gently. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Sit Idle Right (E)": {
+      "category": "Interactions",
+      "tag_words": "sit_idle_right",
+      "tag_compass": "sit_e",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> seated comfortably in a right-facing profile on an invisible chair with calm idle motion.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered in a 90-degree right-facing profile; the camera never moves. Seated upright on an invisible chair with feet resting on the floor line, <Subject 1> breathes gently, shifts posture subtly, and moves hands naturally. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Stand Up / Sit Transition": {
+      "category": "Interactions",
+      "tag_words": "stand_up",
+      "tag_compass": "stand_up",
+      "duration_sec": 2.0,
+      "cyclic": false,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> rising smoothly from a seated position into an upright standing pose.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> remain consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with full headroom; the camera never tilts or zooms. Starting seated upright with knees bent and feet planted on the floor line, <Subject 1> leans slightly forward, presses upward smoothly through the legs, and settles into a balanced upright standing pose with arms relaxed at the sides. No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Wave / Greet": {
+      "category": "Interactions",
+      "tag_words": "wave",
+      "tag_compass": "wave",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> smiling and waving warmly toward the camera.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> remain locked.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered on a fixed floor line; the camera does not move. <Subject 1> stands facing forward, smiles warmly, raises one hand smoothly to shoulder height for a friendly wave, and lowers the arm smoothly back to the relaxed starting pose. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Talk Forward (S)": {
+      "category": "Interactions",
+      "tag_words": "talk_forward",
+      "tag_compass": "talk_s",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> speaking expressively toward the camera with natural hand gestures.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered facing forward with feet planted; the camera never moves. <Subject 1> animates naturally in conversation with subtle head nods, gentle expressive hand gestures at waist/chest height, and natural mouth movement, returning smoothly to neutral. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Talk Right (E)": {
+      "category": "Interactions",
+      "tag_words": "talk_right",
+      "tag_compass": "talk_e",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> speaking expressively in a right-facing profile with natural hand gestures.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered in a right-facing profile with feet planted; the camera never moves. <Subject 1> animates naturally in conversation with subtle head nods and gentle expressive hand gestures, returning smoothly to neutral. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Pick Up / Inspect": {
+      "category": "Interactions",
+      "tag_words": "pickup",
+      "tag_compass": "pickup",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> crouching briefly to pick up an item and standing back up.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered on a fixed floor baseline; the camera does not move. Facing three-quarter right, <Subject 1> bends smoothly at the knees into a quick crouch reaching one hand near the floor, then rises cleanly back to an upright standing posture. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Interact - Check Smartphone": {
+      "category": "Interactions",
+      "tag_words": "check_phone",
+      "tag_compass": "check_phone",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, outfit, and footwear.\n\nsummary:\n[reference generation] A static full-body studio animation showing <Subject 1> looking down at a smartphone in their hands with subtle reactions.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - identity, outfit, footwear, and visual style from <Picture 1> stay consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked full-body shot frames <Subject 1> centered with feet planted; the camera never moves. Facing slightly three-quarter right, <Subject 1> holds a slim modern smartphone at chest height, taps the screen gently with a thumb, smiles faintly while reading, and relaxes back into idle posture. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+
+    "Portrait - Shy Blush & Hair Tuck": {
+      "category": "VN Portrait",
+      "tag_words": "prt_blush",
+      "tag_compass": "prt_blush",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle, and upper outfit.\n\nsummary:\n[reference generation] A static chest-up visual-novel portrait animation showing <Subject 1> reacting with a shy blush, soft smile, and hair-tuck gesture.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, eyes, hairstyle, upper outfit, and visual style from <Picture 1> remain strictly locked.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked chest-up portrait shot frames <Subject 1> centered with steady shoulders; the camera never moves. <Subject 1> glances bashfully aside with a gentle blush and soft smile, lifts one hand smoothly to tuck hair behind the ear, blinks naturally, and lowers the hand while looking warmly back at the viewer. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Portrait - Warm Laugh": {
+      "category": "VN Portrait",
+      "tag_words": "prt_laugh",
+      "tag_compass": "prt_laugh",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle, and upper outfit.\n\nsummary:\n[reference generation] A static chest-up visual-novel portrait animation showing <Subject 1> breaking into a warm joyful laugh and settling back into a smile.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle, upper outfit, and visual style from <Picture 1> stay strictly consistent.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked chest-up portrait shot frames <Subject 1> centered; the camera never moves. <Subject 1> tilts the head slightly with a bright genuine laugh, gentle shoulder movement, and happy closed-eye crinkle, then settles smoothly back into a warm relaxed smile. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Portrait - Surprised Startle": {
+      "category": "VN Portrait",
+      "tag_words": "prt_surprised",
+      "tag_compass": "prt_surprised",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle, and upper outfit.\n\nsummary:\n[reference generation] A static chest-up visual-novel portrait animation showing <Subject 1> reacting with wide-eyed surprise and recovering.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle, upper outfit, and visual style from <Picture 1> remain strictly locked.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked chest-up portrait shot frames <Subject 1> centered; the camera never moves. <Subject 1> widens the eyes in sudden surprise with raised eyebrows and a slight flinch back of the shoulders, blinks twice, and settles back into a calm composed expression. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Portrait - Thoughtful Sigh": {
+      "category": "VN Portrait",
+      "tag_words": "prt_sad",
+      "tag_compass": "prt_sad",
+      "duration_sec": 2.0,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle, and upper outfit.\n\nsummary:\n[reference generation] A static chest-up visual-novel portrait animation showing <Subject 1> glancing downward with a quiet thoughtful sigh.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle, upper outfit, and visual style from <Picture 1> remain strictly locked.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked chest-up portrait shot frames <Subject 1> centered; the camera never moves. <Subject 1> lowers the gaze briefly with a soft wistful sigh and gentle shoulder drop, then raises the eyes slowly back toward the viewer. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    },
+    "Portrait - Playful Wink": {
+      "category": "VN Portrait",
+      "tag_words": "prt_flirty",
+      "tag_compass": "prt_flirty",
+      "duration_sec": 1.5,
+      "cyclic": true,
+      "template": "subject_definitions:\n<Subject 1> is the {SUBJECT_TAG} in <Picture 1>, {STYLE_LINE}, facial identity, hairstyle, and upper outfit.\n\nsummary:\n[reference generation] A static chest-up visual-novel portrait animation showing <Subject 1> tilting their head with a playful teasing wink and smirk.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - face, hairstyle, upper outfit, and visual style from <Picture 1> remain strictly locked.\n\ndetailed_description:\n{DESC_STYLE} {BACKDROP}. [Shot 1] A static, locked chest-up portrait shot frames <Subject 1> centered; the camera never moves. <Subject 1> tilts the head lightly, flashes a confident playful smirk with a crisp wink of one eye, and returns smoothly to a relaxed warm smile. {LOOP_RULE} No dialogue or narration.\n\noverall_soundscape:\nN/A\n\nnon_diegetic_music:\nN/A"
+    }
+  }
+}

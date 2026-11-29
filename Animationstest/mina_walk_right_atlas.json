@@ -1,0 +1,271 @@
+{
+  "meta": {
+    "generator": "H3Anim",
+    "fps": 12,
+    "frame_count": 14,
+    "columns": 4,
+    "rows": 4,
+    "cell_width": 284,
+    "cell_height": 514,
+    "sheet_width": 1136,
+    "sheet_height": 2056,
+    "stabilize_mode": "foot_baseline_center",
+    "asset": "mina",
+    "action": "walk_right",
+    "mirrored": false
+  },
+  "frames": [
+    {
+      "index": 0,
+      "source_frame": 16,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 1,
+      "source_frame": 19,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 284,
+        "y": 0,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 2,
+      "source_frame": 22,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 568,
+        "y": 0,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 3,
+      "source_frame": 25,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 852,
+        "y": 0,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 4,
+      "source_frame": 28,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 0,
+        "y": 514,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 5,
+      "source_frame": 31,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 284,
+        "y": 514,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 6,
+      "source_frame": 34,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 568,
+        "y": 514,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 7,
+      "source_frame": 37,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 852,
+        "y": 514,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 8,
+      "source_frame": 39,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 0,
+        "y": 1028,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 9,
+      "source_frame": 41,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 284,
+        "y": 1028,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 10,
+      "source_frame": 43,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 568,
+        "y": 1028,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 11,
+      "source_frame": 45,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 852,
+        "y": 1028,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 12,
+      "source_frame": 47,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 0,
+        "y": 1542,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    },
+    {
+      "index": 13,
+      "source_frame": 49,
+      "offset": {
+        "dx": 0,
+        "dy": 0
+      },
+      "rect": {
+        "x": 284,
+        "y": 1542,
+        "w": 284,
+        "h": 514
+      },
+      "pivot": {
+        "x": 0.5,
+        "y": 1.0
+      }
+    }
+  ]
+}
