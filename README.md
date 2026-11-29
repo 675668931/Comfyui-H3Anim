@@ -108,4 +108,4 @@ The exported atlas includes frame rectangles and layout metadata such as cell di
 
 ## License
 
-free
+Apache-2.0 license
