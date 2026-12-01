@@ -18,7 +18,7 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "H3AnimOneNode": "H3Anim One-Node Studio",
+    "H3AnimOneNode": "H3Anim 一站式动画工作台",
 }
 
 WEB_DIRECTORY = "./web/js"
