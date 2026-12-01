@@ -1,3 +1,5 @@
+# Modified in the Simplified Chinese fork to translate the node description and user-facing errors.
+
 import datetime
 import inspect
 import json

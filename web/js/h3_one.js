@@ -1,3 +1,5 @@
+// Modified in the Simplified Chinese fork to translate the node interface and port labels.
+
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 

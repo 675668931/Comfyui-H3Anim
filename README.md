@@ -1,5 +1,7 @@
 # H3Anim for ComfyUI
 
+本仓库是 H3Anim 的简体中文 Fork，修改内容为节点界面汉化及本文档的来源说明。原项目由 Ercelcan 和上游贡献者开发，按 Apache-2.0 许可发布。[上游仓库](https://github.com/Ercelcan/Comfyui-H3Anim) · [许可证全文](LICENSE)
+
 H3Anim is a ComfyUI custom node for generating short character animations with MiniMax H3 and turning them into transparent, aligned animation frames and game-ready sprite sheets.
 
 The node combines generation, background removal, frame selection, stabilization, preview, and export in one **H3Anim One-Node Studio** interface.

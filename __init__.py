@@ -1,3 +1,5 @@
+# Modified in the Simplified Chinese fork to translate the node display name.
+
 from aiohttp import web
 from server import PromptServer
 
