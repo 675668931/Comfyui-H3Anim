@@ -41,33 +41,30 @@ Example sprite sheet:
 
 Install model files separately and follow the model publisher's license and usage terms. H3Anim does not bundle model weights.
 
-## Installation
+## 安装中文版
 
-Clone this repository into ComfyUI's `custom_nodes` directory:
+运行以下命令，将中文版克隆到 `ComfyUI/custom_nodes`。
 
 ```bash
 cd ComfyUI/custom_nodes
-git clone https://github.com/Ercelcan/Comfyui-H3Anim.git
+git clone https://github.com/675668931/Comfyui-H3Anim.git
 ```
 
-Restart ComfyUI after installation. No separate Python package installation is required for the node itself; it uses ComfyUI's built-in nodes and installed dependencies.
+也可[下载 ZIP](https://github.com/675668931/Comfyui-H3Anim/archive/refs/heads/main.zip)，解压后把插件目录放入 `custom_nodes`。已安装上游原版时，先将原版目录移出 `custom_nodes`，避免同一个节点被重复加载。
 
-## How to use
+重启 ComfyUI 并刷新网页，在 **H3Anim** 分类下添加 **H3Anim 一站式动画工作台**。节点使用 ComfyUI 内置组件和已安装的依赖，无需额外安装 Python 包。MiniMax H3 模型文件需按上方的 **Requirements** 单独准备。
 
-1. Start ComfyUI and add **H3Anim One-Node Studio** from the **H3Anim** category.
-2. Select the H3 model, text encoder, and video VAE in the **Generate** panel.
-3. Choose **Reference to Video** and connect up to three character reference images, or choose **Image to Video** and connect a first frame. A last frame is optional.
-4. Choose an animation preset, style, and backdrop, or enter a custom prompt. Set generation size, duration, steps, sampler, and seed as needed.
-5. Press **Generate**. The node generates and decodes the video, then prepares the frames for the studio.
-6. In **Matte**, use an external mask, an optional background-removal model, or a background keyer to create transparency. Refine the alpha and edge settings.
-7. In **Studio**, preview the raw frames, select the frames for the animation, adjust their offsets, and configure frame rate and sprite-sheet layout.
-8. In **Export**, choose the asset and action names and export the desired files. Exports are written under ComfyUI's output directory, by default:
+遇到汉化遗漏或中文版界面问题时，请在 [GitHub Issues](https://github.com/675668931/Comfyui-H3Anim/issues) 中反馈，附上 ComfyUI 版本和复现步骤。
 
-   ```text
-   ComfyUI/output/H3Anim/<asset-name>/
-   ```
+## 使用方法
 
-9. Use **History** to reload a recent generation for more editing or export.
+1. 在 **生成** 面板选择 H3 模型、文本编码器和视频 VAE。
+2. 选择参考图生成视频时，可连接最多三张参考图。选择首尾帧生成视频时，连接首帧，尾帧可选。
+3. 选择动作预设、画面风格和背景，或手写提示词。按需设置尺寸、时长、步数、采样器和种子，然后点击 **生成**。
+4. 在 **抠图** 面板使用外部蒙版、抠图模型或色键生成透明背景，再调整透明度与边缘。
+5. 在 **帧编辑** 面板预览、筛选和调整帧，设置帧率及精灵图布局。
+6. 在 **导出** 面板填写素材名和动作标签，选择要导出的文件。默认保存到 `ComfyUI/output/H3Anim/<素材名>/`。
+7. 在 **历史记录** 面板可重新载入近期结果，继续编辑或导出。
 
 ## Inputs and outputs
 
